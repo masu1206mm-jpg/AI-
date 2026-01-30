@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>AIニュース | Moshin Times</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0b1220;
+      color: #e5e7eb;
+    }
+    header {
+      background: #020617;
+      padding: 14px 16px;
+      font-size: 18px;
+      font-weight: bold;
+      border-bottom: 1px solid #1f2933;
+    }
+    .container {
+      max-width: 980px;
+      margin: auto;
+      padding: 12px;
+    }
+    .section-title {
+      margin: 16px 0 8px;
+      font-size: 16px;
+      font-weight: bold;
+      border-left: 4px solid #38bdf8;
+      padding-left: 8px;
+    }
+    textarea {
+      width: 100%;
+      height: 140px;
+      background: #020617;
+      color: #e5e7eb;
+      border: 1px solid #1f2933;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    input {
+      width: 100%;
+      background: #020617;
+      color: #e5e7eb;
+      border: 1px solid #1f2933;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 6px;
+    }
+    button {
+      background: #38bdf8;
+      border: none;
+      color: #020617;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .card {
+      background: #020617;
+      border: 1px solid #1f2933;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      display: inline-block;
+      background: #1f2933;
+      color: #93c5fd;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+    .why { color: #facc15; }
+    .impact { color: #4ade80; }
+    .muted { color: #9ca3af; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+<header>
+  AIニュース | Moshin Times
+</header>
+
+<div class="container">
+
+  <!-- 入力フォーム -->
+  <div class="section-title">✍️ AIニュース入力</div>
+
+  <input id="title" placeholder="ニュースタイトル" />
+  <input id="source" placeholder="ソース（例：Reuters / Bloomberg）" />
+  <input id="link" placeholder="元記事URL" />
+
+  <textarea id="summary" placeholder="3行要約（AI or 手入力）"></textarea>
+  <textarea id="why" placeholder="Why（なぜ動いた？）"></textarea>
+  <textarea id="impact" placeholder="Impact（何にどう影響？ 株 / Crypto / 原油 / 金利など）"></textarea>
+
+  <input id="tags" placeholder="タグ（例：Risk-off, Crypto↓, 原油↑, 株↓）※カンマ区切り" />
+
+  <button onclick="addNews()">＋ AIニュースに追加</button>
+
+  <!-- 表示エリア -->
+  <div class="section-title">📰 AIニュース</div>
+  <div id="newsList"></div>
+
+</div>
+
+<script>
+  let news = [];
+
+  function addNews() {
+    const item = {
+      title: title.value,
+      source: source.value,
+      link: link.value,
+      summary: summary.value,
+      why: why.value,
+      impact: impact.value,
+      tags: tags.value.split(",").map(t => t.trim()).filter(t => t)
+    };
+
+    if (!item.title) {
+      alert("タイトルは必須！");
+      return;
+    }
+
+    news.unshift(item);
+    render();
+
+    // フォームクリア
+    title.value = "";
+    source.value = "";
+    link.value = "";
+    summary.value = "";
+    why.value = "";
+    impact.value = "";
+    tags.value = "";
+  }
+
+  function render() {
+    newsList.innerHTML = news.map(n => `
+      <div class="card">
+        <div class="muted">${n.source || ""}</div>
+        <div style="font-size:16px;font-weight:bold;margin:4px 0;">
+          ${n.link ? `<a href="${n.link}" target="_blank" style="color:#38bdf8;text-decoration:none;">${n.title}</a>` : n.title}
+        </div>
+
+        <div class="muted">${n.summary}</div>
+
+        <div class="why"><strong>Why：</strong>${n.why}</div>
+        <div class="impact"><strong>Impact：</strong>${n.impact}</div>
+
+        <div>
+          ${n.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+        </div>
+      </div>
+    `).join("");
+  }
+</script>
+
+</body>
+</html>
